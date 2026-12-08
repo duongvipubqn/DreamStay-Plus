@@ -1,0 +1,25 @@
+# Visual Studio / ASP.NET Web Forms
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet packages (restored via packages.config)
+packages/
+*.nupkg
+
+# Logs & temp files
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

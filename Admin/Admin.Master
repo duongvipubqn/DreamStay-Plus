@@ -1,0 +1,123 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="DreamStay.Admin.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamStay Admin</title>
+    <link href="../Assets/css/dreamstay.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="AdminHead" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body style="display:flex; min-height:100vh; background:#1a1a2e;">
+    <form id="formAdmin" runat="server" style="display:flex; width:100%;">
+        <aside style="width:240px; background:#131324; border-right:1px solid #3d3d5c; display:flex; flex-direction:column; justify-content:space-between; padding:20px 14px; flex-shrink:0;">
+            <div>
+                <div style="text-align:center; padding-bottom:18px; border-bottom:1px solid #3d3d5c; margin-bottom:16px;">
+                    <a href="../Default.aspx" style="text-decoration:none; color:#c5a059; font-size:22px; font-weight:700;">DREAMSTAY PMS</a>
+                    <div style="color:#aaa; font-size:12px; margin-top:4px;"><asp:Literal ID="litAdminUser" runat="server"></asp:Literal></div>
+                </div>
+
+                <nav style="display:flex; flex-direction:column; gap:6px;">
+                    <a href="Reception.aspx" class="admin-nav-item">🛎️ Lễ Tân (FOS)</a>
+                    <a href="Orders.aspx" class="admin-nav-item">🍽️ Đơn Hàng (F&amp;B)</a>
+                    <a href="Bookings.aspx" class="admin-nav-item">📅 Đặt Lịch Tiện Ích</a>
+                    <a href="ManageCRUD.aspx?tbl=rooms" class="admin-nav-item">🛏️ Phòng Nghỉ</a>
+                    <a href="ManageCRUD.aspx?tbl=customers" class="admin-nav-item">👥 Khách Hàng</a>
+                    <a href="ManageCRUD.aspx?tbl=employees" class="admin-nav-item">👔 Nhân Viên</a>
+                    <a href="ManageCRUD.aspx?tbl=inventory" class="admin-nav-item">📦 Kho Hàng</a>
+                    <a href="ManageCRUD.aspx?tbl=contact_messages" class="admin-nav-item">✉️ Phản Hồi</a>
+                    <a href="Statistics.aspx" class="admin-nav-item">📊 Thống Kê</a>
+
+                    <asp:Panel ID="pnlManagerOnly" runat="server" Visible="false" Style="margin-top:10px; padding-top:10px; border-top:1px solid #3d3d5c; display:flex; flex-direction:column; gap:6px;">
+                        <a href="SystemLogs.aspx" class="admin-nav-item">🛡️ Nhật Ký &amp; Doanh Thu</a>
+                        <asp:Button ID="btnOpenStaffModal" runat="server" Text="➕ Cấp TK Nhân Viên" OnClick="btnOpenStaffModal_Click" Style="background:transparent; border:none; color:#ccc; text-align:left; padding:10px 14px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer;" />
+                        <asp:Button ID="btnOpenVoucherModal" runat="server" Text="🎁 Tặng Voucher" OnClick="btnOpenVoucherModal_Click" Style="background:transparent; border:none; color:#ccc; text-align:left; padding:10px 14px; border-radius:8px; font-weight:600; font-size:13px; cursor:pointer;" />
+                    </asp:Panel>
+                </nav>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; padding-top:14px; border-top:1px solid #3d3d5c;">
+                <div id="lblExchangeRate" style="color:#c5a059; font-size:12px; font-weight:600; padding:0 6px;">Tỷ giá: Chưa tải</div>
+                <button type="button" id="btnFetchRate" style="background:#3a3a50; color:#fff; border:none; border-radius:8px; height:36px; font-size:12px; font-weight:700; cursor:pointer;">⚙ TẢI TỶ GIÁ LIVE</button>
+                <a href="../Default.aspx" style="background:#252538; color:#fff; text-decoration:none; border-radius:8px; height:36px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;">🏠 VỀ TRANG CHỦ</a>
+                <asp:Button ID="btnAdminLogout" runat="server" Text="ĐĂNG XUẤT" OnClick="btnAdminLogout_Click" Style="background:transparent; border:1px solid #e74c3c; color:#e74c3c; border-radius:8px; height:36px; font-size:12px; font-weight:700; cursor:pointer;" />
+            </div>
+        </aside>
+
+        <main style="flex:1; padding:28px; overflow-y:auto;">
+            <asp:Label ID="lblAdminGlobalMsg" runat="server" Visible="false" Style="display:block; padding:12px; border-radius:10px; margin-bottom:18px; font-size:13px; font-weight:600; text-align:center;"></asp:Label>
+            <asp:ContentPlaceHolder ID="AdminContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <asp:Panel ID="pnlStaffModal" runat="server" Visible="false" Style="position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1300; display:flex; align-items:center; justify-content:center;">
+            <div style="width:420px; background:#1a1a2e; border:1px solid #c5a059; border-radius:16px; padding:28px;">
+                <h3 style="color:#c5a059; text-align:center; margin-bottom:18px;">CẤP TÀI KHOẢN NHÂN VIÊN</h3>
+                <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+                    <asp:TextBox ID="txtStaffName" runat="server" CssClass="glass-input" placeholder="Họ và Tên"></asp:TextBox>
+                    <asp:TextBox ID="txtStaffUser" runat="server" CssClass="glass-input" placeholder="Tên đăng nhập"></asp:TextBox>
+                    <asp:TextBox ID="txtStaffEmail" runat="server" CssClass="glass-input" placeholder="Email liên hệ"></asp:TextBox>
+                    <asp:TextBox ID="txtStaffPhone" runat="server" CssClass="glass-input" placeholder="Số điện thoại"></asp:TextBox>
+                    <asp:TextBox ID="txtStaffPass" runat="server" CssClass="glass-input" TextMode="Password" placeholder="Mật khẩu cấp"></asp:TextBox>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <asp:Button ID="btnSaveStaff" runat="server" Text="XÁC NHẬN CẤP" CssClass="btn-gold" Style="flex:1;" OnClick="btnSaveStaff_Click" />
+                    <asp:Button ID="btnCloseStaff" runat="server" Text="HỦY" OnClick="btnCloseStaff_Click" Style="flex:1; background:#3a3a50; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;" />
+                </div>
+            </div>
+        </asp:Panel>
+
+        <asp:Panel ID="pnlVoucherModal" runat="server" Visible="false" Style="position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:1300; display:flex; align-items:center; justify-content:center;">
+            <div style="width:420px; background:#1a1a2e; border:1px solid #c5a059; border-radius:16px; padding:28px;">
+                <h3 style="color:#c5a059; text-align:center; margin-bottom:18px;">🎁 TẶNG VOUCHER KHÁCH HÀNG</h3>
+                <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+                    <asp:DropDownList ID="ddlVoucherUser" runat="server" CssClass="glass-select"></asp:DropDownList>
+                    <asp:TextBox ID="txtVoucherCode" runat="server" CssClass="glass-input" placeholder="Mã Voucher (VD: GIAM50)"></asp:TextBox>
+                    <asp:TextBox ID="txtVoucherDesc" runat="server" CssClass="glass-input" placeholder="Nội dung ưu đãi"></asp:TextBox>
+                    <asp:TextBox ID="txtVoucherPct" runat="server" CssClass="glass-input" TextMode="Number" placeholder="% Giảm giá (1-100)"></asp:TextBox>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <asp:Button ID="btnSaveVoucher" runat="server" Text="XÁC NHẬN TẶNG" CssClass="btn-gold" Style="flex:1;" OnClick="btnSaveVoucher_Click" />
+                    <asp:Button ID="btnCloseVoucher" runat="server" Text="HỦY" OnClick="btnCloseVoucher_Click" Style="flex:1; background:#3a3a50; color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;" />
+                </div>
+            </div>
+        </asp:Panel>
+
+        <style>
+            .admin-nav-item {
+                color: #ccc;
+                text-decoration: none;
+                padding: 10px 14px;
+                border-radius: 8px;
+                font-size: 13px;
+                font-weight: 600;
+                display: block;
+                transition: 0.2s;
+            }
+            .admin-nav-item:hover {
+                background: #252538;
+                color: #c5a059;
+            }
+        </style>
+
+        <script>
+(function () {
+    const btnRate = document.getElementById("btnFetchRate");
+    const lblRate = document.getElementById("lblExchangeRate");
+    if (btnRate && lblRate) {
+        btnRate.addEventListener("click", async function () {
+            lblRate.textContent = "Đang tải tỷ giá...";
+            try {
+                const res = await fetch("https://open.er-api.com/v6/latest/USD");
+                const data = await res.json();
+                const vnd = Math.round(data.rates.VND || 25000);
+                lblRate.textContent = `1 USD = ${vnd.toLocaleString("vi-VN")} VND`;
+            } catch {
+                lblRate.textContent = "Lỗi kết nối API!";
+            }
+        });
+    }
+})();
+</script>
+    </form>
+</body>
+</html>

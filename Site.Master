@@ -1,0 +1,27 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="DreamStay.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DreamStay Resort</title>
+    <link href="<%= ResolveUrl("~/Assets/css/dreamstay.css") %>" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true" />
+        <main class="main-wrapper" style="padding-top:0;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </main>
+
+        <script>
+            window.playDreamStayEasterEgg = function (src, title) {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: "DREAMSTAY_EASTER_EGG", src: src, title: title }, "*");
+                }
+            };
+        </script>
+    </form>
+</body>
+</html>
