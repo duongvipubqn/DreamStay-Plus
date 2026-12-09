@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="DreamStay.Admin.AdminMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="DreamStay.Admin.AdminMaster" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head runat="server">
@@ -10,7 +10,7 @@
 </head>
 <body style="display:flex; min-height:100vh; background:#1a1a2e;">
     <form id="formAdmin" runat="server" style="display:flex; width:100%;">
-        <aside style="width:240px; background:#131324; border-right:1px solid #3d3d5c; display:flex; flex-direction:column; justify-content:space-between; padding:20px 14px; flex-shrink:0;">
+        <aside style="width:15rem; background:#131324; border-right:1px solid #3d3d5c; display:flex; flex-direction:column; justify-content:space-between; padding:20px 14px; flex-shrink:0;">
             <div>
                 <div style="text-align:center; padding-bottom:18px; border-bottom:1px solid #3d3d5c; margin-bottom:16px;">
                     <a href="../Default.aspx" style="text-decoration:none; color:#c5a059; font-size:22px; font-weight:700;">DREAMSTAY PMS</a>
@@ -44,7 +44,7 @@
             </div>
         </aside>
 
-        <main style="flex:1; padding:28px; overflow-y:auto;">
+        <main style="flex:1; padding:1.75rem; overflow-y:auto;">
             <asp:Label ID="lblAdminGlobalMsg" runat="server" Visible="false" Style="display:block; padding:12px; border-radius:10px; margin-bottom:18px; font-size:13px; font-weight:600; text-align:center;"></asp:Label>
             <asp:ContentPlaceHolder ID="AdminContent" runat="server"></asp:ContentPlaceHolder>
         </main>

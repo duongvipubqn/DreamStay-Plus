@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Nhật Ký & Doanh Thu" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="SystemLogs.aspx.cs" Inherits="DreamStay.Admin.SystemLogs" %>
+<%@ Page Title="Nhật Ký & Doanh Thu" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="SystemLogs.aspx.cs" Inherits="DreamStay.Admin.SystemLogs" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="AdminContent" runat="server">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
@@ -31,7 +31,7 @@
         </asp:GridView>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap:20px;">
         <div style="background:#252538; border:1px solid #3d3d5c; border-radius:14px; padding:18px;">
             <h3 style="color:#c5a059; font-size:16px; margin-bottom:12px;">LỊCH SỬ TRẢ PHÒNG (PMS)</h3>
             <asp:GridView ID="gvPmsHistory" runat="server" AutoGenerateColumns="false" Width="100%" GridLines="None"

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Index.aspx.cs" Inherits="DreamStay.Index" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Index.aspx.cs" Inherits="DreamStay.Index" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head runat="server">
@@ -10,22 +10,23 @@
         html, body {
             margin: 0;
             padding: 0;
-            height: 100%;
+            height: 100vh;
             overflow: hidden;
             background: #1a1a2e;
         }
         #contentFrame {
+            flex: 1;
             width: 100%;
-            height: calc(100vh - 72px);
+            min-height: 0;
             border: none;
             display: block;
         }
     </style>
 </head>
 <body>
-    <form id="formShell" runat="server" style="height:100%; display:flex; flex-direction:column;">
+    <form id="formShell" runat="server" style="height:100vh; display:flex; flex-direction:column;">
         <header class="navbar-dreamstay" style="position:relative; flex-shrink:0;">
-            <div style="display:flex; align-items:center; gap:24px;">
+            <div class="nav-left-group">
                 <div id="brandLogo" class="brand-rainbow">
                     <span>D</span><span>r</span><span>e</span><span>a</span><span>m</span><span>S</span><span>t</span><span>a</span><span>y</span>
                 </div>
@@ -43,7 +44,7 @@
                 </div>
             </div>
 
-            <div style="display:flex; align-items:center; gap:16px;">
+            <div class="nav-right-group">
                 <nav class="nav-links" id="mainNav">
                     <a href="Default.aspx" target="contentFrame" class="shell-nav-link active">Trang chủ</a>
                     <a href="About.aspx" target="contentFrame" class="shell-nav-link">Giới thiệu</a>
@@ -86,6 +87,36 @@
         <script src="Assets/js/player_eggs.js"></script>
         <script>
             (function () {
+                function syncRootScale() {
+                    const leftEl = document.querySelector(".nav-left-group");
+                    const rightEl = document.querySelector(".nav-right-group");
+                    const availablePx = document.documentElement.clientWidth || window.innerWidth;
+                    if (!leftEl || !rightEl || !availablePx) return;
+
+                    const currentFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                    const chromePx = (3.25 * currentFs) + 6;
+                    const neededPx = leftEl.scrollWidth + rightEl.scrollWidth + chromePx;
+                    const nextFs = Math.min(16, Math.max(8, currentFs * (availablePx / neededPx)));
+
+                    if (Math.abs(nextFs - currentFs) > 0.05) {
+                        document.documentElement.style.fontSize = nextFs.toFixed(2) + "px";
+                    }
+                }
+                syncRootScale();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(syncRootScale);
+                }
+                if (typeof ResizeObserver === "function") {
+                    const ro = new ResizeObserver(syncRootScale);
+                    ro.observe(document.documentElement);
+                    const leftEl = document.querySelector(".nav-left-group");
+                    const rightEl = document.querySelector(".nav-right-group");
+                    if (leftEl) ro.observe(leftEl);
+                    if (rightEl) ro.observe(rightEl);
+                } else {
+                    window.addEventListener("resize", syncRootScale);
+                }
+
                 const links = document.querySelectorAll(".shell-nav-link");
                 links.forEach(a => {
                     a.addEventListener("click", function () {

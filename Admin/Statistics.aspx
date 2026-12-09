@@ -1,9 +1,9 @@
-﻿<%@ Page Title="Thống Kê Doanh Thu" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Statistics.aspx.cs" Inherits="DreamStay.Admin.Statistics" %>
+<%@ Page Title="Thống Kê Doanh Thu" Language="C#" MasterPageFile="~/Admin/Admin.Master" AutoEventWireup="true" CodeBehind="Statistics.aspx.cs" Inherits="DreamStay.Admin.Statistics" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="AdminContent" runat="server">
     <h1 style="font-size:26px; margin-bottom:20px;">Báo Cáo Doanh Thu &amp; Hiệu Suất</h1>
 
-    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-bottom:28px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap:16px; margin-bottom:28px;">
         <div style="background:#252538; border:1px solid #3d3d5c; border-radius:14px; padding:20px; text-align:center;">
             <div style="color:#aaa; font-size:13px; margin-bottom:6px;">TỔNG SỐ PHÒNG</div>
             <div style="color:#fff; font-size:24px; font-weight:700;"><asp:Literal ID="litTotalRooms" runat="server"></asp:Literal></div>
@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:24px;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap:24px;">
         <div style="background:#252538; border:1px solid #3d3d5c; border-radius:16px; padding:24px;">
             <h3 style="color:#fff; text-align:center; margin-bottom:16px;">Doanh Thu Theo Khu Vực (VNĐ)</h3>
             <canvas id="revenueChart" height="160"></canvas>

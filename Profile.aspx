@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Hồ Sơ Cá Nhân" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="DreamStay.Profile" %>
+<%@ Page Title="Hồ Sơ Cá Nhân" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="DreamStay.Profile" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="page-container">
@@ -14,9 +14,9 @@
             <asp:Label ID="lblProfileMsg" runat="server" Visible="false" Style="display:block; padding:12px; border-radius:10px; margin-bottom:20px; font-size:13px; font-weight:600; text-align:center;"></asp:Label>
 
             <asp:Panel ID="pnlInfo" runat="server">
-                <div style="display:grid; grid-template-columns:280px 1fr; gap:36px; align-items:start;">
+                <div class="ds-profile-grid">
                     <div style="text-align:center;">
-                        <asp:Image ID="imgProfileAvatar" runat="server" Style="width:240px; height:240px; border-radius:16px; border:2px solid #c5a059; object-fit:cover; margin-bottom:14px; background:#131324;" />
+                        <asp:Image ID="imgProfileAvatar" runat="server" Style="width:min(100%, 15rem); height:15rem; border-radius:16px; border:2px solid #c5a059; object-fit:cover; margin-bottom:14px; background:#131324;" />
                         <div style="margin-bottom:10px;">
                             <asp:FileUpload ID="fuAvatar" runat="server" Style="color:#ccc; font-size:12px; width:100%;" />
                         </div>

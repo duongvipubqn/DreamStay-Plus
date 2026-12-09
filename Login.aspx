@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="Tài Khoản" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="DreamStay.Login" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
-    <div style="display:flex; justify-content:center; align-items:center; min-height:calc(100vh - 72px); padding:30px 15px;">
+    <div style="display:flex; justify-content:center; align-items:center; min-height:100vh; padding:24px 15px;">
         <div style="width:100%; max-width:420px; background:#252538; border:1px solid #3d3d5c; border-radius:18px; padding:36px 32px; box-shadow:0 15px 40px rgba(0,0,0,0.5);">
             
             <div style="display:flex; gap:8px; margin-bottom:28px; background:#131324; padding:6px; border-radius:12px;">

@@ -1,10 +1,10 @@
-﻿<%@ Page Title="Giới Thiệu" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="About.aspx.cs" Inherits="DreamStay.About" %>
+<%@ Page Title="Giới Thiệu" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="About.aspx.cs" Inherits="DreamStay.About" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="page-container">
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:44px; align-items:center; margin-bottom:70px;">
+        <div class="ds-split-grid" style="align-items:center; margin-bottom:3.5rem;">
             <div style="background:#252538; border:3px solid #c5a059; border-radius:16px; padding:6px; overflow:hidden;">
-                <img src="Assets/images/about-main.png" alt="DreamStay" style="width:100%; height:360px; object-fit:cover; border-radius:10px; display:block;" />
+                <img src="Assets/images/about-main.png" alt="DreamStay" style="width:100%; height:22.5rem; object-fit:cover; border-radius:10px; display:block;" />
             </div>
 
             <div>

@@ -4,8 +4,8 @@
     <div class="page-container">
         <h1 class="page-title">Phòng Nghỉ Của Chúng Tôi</h1>
 
-        <div style="background:#252538; border:1px solid #3d3d5c; border-radius:16px; padding:22px 24px; margin-bottom:30px;">
-            <div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr 1fr 1fr auto; gap:12px; align-items:end;">
+        <div style="background:#252538; border:1px solid #3d3d5c; border-radius:16px; padding:20px; margin-bottom:30px;">
+            <div class="ds-filter-grid">
                 <div>
                     <label style="display:block; font-size:12px; font-weight:700; color:#c5a059; margin-bottom:6px;">🔍 TÌM KIẾM</label>
                     <asp:TextBox ID="txtSearch" runat="server" CssClass="glass-input" placeholder="Nhập từ khóa..."></asp:TextBox>

@@ -1,12 +1,12 @@
-﻿<%@ Page Title="Chi Tiết Phòng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RoomDetail.aspx.cs" Inherits="DreamStay.RoomDetail" %>
+<%@ Page Title="Chi Tiết Phòng" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="RoomDetail.aspx.cs" Inherits="DreamStay.RoomDetail" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="page-container">
         <a href="Rooms.aspx" style="display:inline-block; color:#c5a059; font-weight:700; text-decoration:none; margin-bottom:20px;">← QUAY LẠI DANH SÁCH</a>
 
-        <div style="background:#252538; border:1px solid #3d3d5c; border-radius:20px; padding:34px; display:grid; grid-template-columns:1fr 1.1fr; gap:36px;">
+        <div class="ds-split-grid" style="background:#252538; border:1px solid #3d3d5c; border-radius:1.25rem; padding:2rem;">
             <div>
-                <asp:Image ID="imgRoom" runat="server" Style="width:100%; height:360px; object-fit:cover; border-radius:16px; border:2px solid #c5a059;" />
+                <asp:Image ID="imgRoom" runat="server" Style="width:100%; height:22.5rem; object-fit:cover; border-radius:16px; border:2px solid #c5a059;" />
 
                 <div style="background:#131324; border:1px solid #3d3d5c; border-radius:12px; padding:18px; margin-top:20px;">
                     <h4 style="color:#c5a059; margin-bottom:10px; font-size:15px;">📅 Lịch đặt đã có cho phòng này:</h4>

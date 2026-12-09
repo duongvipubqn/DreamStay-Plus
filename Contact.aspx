@@ -4,7 +4,7 @@
     <div class="page-container">
         <h1 class="page-title">Liên Hệ Với Chúng Tôi</h1>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:24px;">
+        <div class="ds-triple-grid">
             <div style="background:#252538; border:1px solid #3d3d5c; border-radius:16px; padding:26px;">
                 <h2 style="font-size:22px; text-align:center; margin-bottom:18px;">Gửi Tin Nhắn</h2>
 

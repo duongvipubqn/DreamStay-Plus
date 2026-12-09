@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="DreamStay.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="DreamStay.SiteMaster" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head runat="server">
@@ -16,6 +16,38 @@
         </main>
 
         <script>
+            (function () {
+                function syncRootScale() {
+                    const leftEl = document.querySelector(".nav-left-group");
+                    const rightEl = document.querySelector(".nav-right-group");
+                    const availablePx = document.documentElement.clientWidth || window.innerWidth;
+                    if (!leftEl || !rightEl || !availablePx) return;
+
+                    const currentFs = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                    const chromePx = (3.25 * currentFs) + 6;
+                    const neededPx = leftEl.scrollWidth + rightEl.scrollWidth + chromePx;
+                    const nextFs = Math.min(16, Math.max(8, currentFs * (availablePx / neededPx)));
+
+                    if (Math.abs(nextFs - currentFs) > 0.05) {
+                        document.documentElement.style.fontSize = nextFs.toFixed(2) + "px";
+                    }
+                }
+                syncRootScale();
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(syncRootScale);
+                }
+                if (typeof ResizeObserver === "function") {
+                    const ro = new ResizeObserver(syncRootScale);
+                    ro.observe(document.documentElement);
+                    const leftEl = document.querySelector(".nav-left-group");
+                    const rightEl = document.querySelector(".nav-right-group");
+                    if (leftEl) ro.observe(leftEl);
+                    if (rightEl) ro.observe(rightEl);
+                } else {
+                    window.addEventListener("resize", syncRootScale);
+                }
+            })();
+
             window.playDreamStayEasterEgg = function (src, title) {
                 if (window.parent && window.parent !== window) {
                     window.parent.postMessage({ type: "DREAMSTAY_EASTER_EGG", src: src, title: title }, "*");

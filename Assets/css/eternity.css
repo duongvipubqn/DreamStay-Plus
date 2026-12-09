@@ -142,10 +142,30 @@
 .et-arena {
     flex: 1;
     display: grid;
-    grid-template-columns: 300px 1fr 315px;
-    gap: 12px;
-    padding: 12px;
+    grid-template-columns: minmax(14.5rem, 18.75rem) 1fr minmax(15rem, 19.75rem);
+    gap: 0.75rem;
+    padding: 0.75rem;
     min-height: 0;
+}
+
+@media (max-width: 1120px) {
+    .et-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+    .et-topbar {
+        height: auto;
+        min-height: 3.25rem;
+        flex-wrap: wrap;
+        padding: 0.4rem 0.75rem;
+    }
+    .et-arena, .et-studio.active {
+        grid-template-columns: 1fr;
+    }
+    .et-board-wrap {
+        min-height: 24rem;
+    }
 }
 
 .et-panel {

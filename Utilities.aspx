@@ -1,10 +1,10 @@
-﻿<%@ Page Title="Tiện Ích" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Utilities.aspx.cs" Inherits="DreamStay.Utilities" %>
+<%@ Page Title="Tiện Ích" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Utilities.aspx.cs" Inherits="DreamStay.Utilities" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="page-container">
         <h1 class="page-title">Tiện Ích Cao Cấp</h1>
 
-        <div style="background:#252538; border:1px solid #3d3d5c; border-radius:16px; padding:20px 24px; margin-bottom:28px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr auto; gap:12px; align-items:end;">
+        <div class="ds-filter-grid" style="background:#252538; border:1px solid #3d3d5c; border-radius:1rem; padding:1.25rem; margin-bottom:1.75rem;">
             <div>
                 <label style="display:block; font-size:12px; font-weight:700; color:#c5a059; margin-bottom:6px;">🔍 TÌM KIẾM</label>
                 <asp:TextBox ID="txtSearchUtil" runat="server" CssClass="glass-input" placeholder="Nhập từ khóa cần tìm..."></asp:TextBox>
