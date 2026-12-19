@@ -59,7 +59,7 @@ namespace DreamStay
                 Session["UserLevel"] = Convert.ToInt32(user["user_level"]);
                 Session["HotelId"] = user["hotel_id"] != DBNull.Value ? user["hotel_id"].ToString() : null;
 
-                string targetUrl = Session["Role"].ToString() == "platform_admin" ? "Admin/PlatformPartners.aspx" : "Default.aspx";
+                string targetUrl = "Default.aspx";
                 ScriptManager.RegisterStartupScript(this, GetType(), "AuthReload",
                     $"if(window.parent && window.parent !== window){{window.parent.location.href='Index.aspx';}}else{{window.location.href='{targetUrl}';}}", true);
             }

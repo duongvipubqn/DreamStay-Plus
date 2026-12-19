@@ -138,6 +138,7 @@
                 });
             })();
         </script>
+        <script src="/Assets/js/nuke_egg.js"></script>
     </form>
 </body>
 </html>

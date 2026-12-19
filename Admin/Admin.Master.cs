@@ -12,14 +12,14 @@ namespace DreamStay.Admin
         protected void Page_Load(object sender, EventArgs e)
         {
             string role = Session["Role"] as string;
-            if (role != "staff" && role != "manager")
+            if (role != "staff" && role != "manager" && role != "hotel_manager")
             {
                 Response.Redirect("~/Login.aspx");
                 return;
             }
 
             litAdminUser.Text = $"{Session["FullName"]} ({role.ToUpper()})";
-            pnlManagerOnly.Visible = (role == "manager");
+            pnlManagerOnly.Visible = (role == "manager" || role == "hotel_manager");
         }
 
         private void ShowAdminAlert(string msg, bool isSuccess)
@@ -43,6 +43,13 @@ namespace DreamStay.Admin
 
         protected void btnSaveStaff_Click(object sender, EventArgs e)
         {
+            string role = Session["Role"] as string;
+            if (role != "manager" && role != "hotel_manager")
+            {
+                ShowAdminAlert("Bạn không có quyền cấp tài khoản nhân viên!", false);
+                return;
+            }
+
             string name = txtStaffName.Text.Trim();
             string user = txtStaffUser.Text.Trim();
             string email = txtStaffEmail.Text.Trim();

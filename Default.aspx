@@ -95,21 +95,34 @@
                 }, 5000);
             }
 
-            let idleTimer = 0;
+            let idleSeconds = 0;
             function resetIdleTimer() {
-                window.clearTimeout(idleTimer);
-                idleTimer = window.setTimeout(() => {
+                idleSeconds = 0;
+            }
+
+            window.setInterval(() => {
+                let st = null;
+                try {
+                    st = JSON.parse(localStorage.getItem("ds_music_state"));
+                } catch (e) { }
+
+                if (!st || !st.playing || st.easterEgg) {
+                    return;
+                }
+
+                idleSeconds++;
+                if (idleSeconds >= 60) {
+                    idleSeconds = 0;
                     const triggerEgg = Reflect.get(window, "playDreamStayEasterEgg");
                     if (typeof triggerEgg === "function") {
                         triggerEgg("/Assets/musics/Hope Is the Thing With Feathers.mp3", "Hope Is the Thing With Feathers");
                     }
-                }, 60000);
-            }
+                }
+            }, 1000);
 
             ["mousemove", "mousedown", "keydown", "scroll", "touchstart"].forEach(evt => {
                 document.addEventListener(evt, resetIdleTimer, true);
             });
-            resetIdleTimer();
         })();
     </script>
 </asp:Content>

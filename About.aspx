@@ -18,7 +18,7 @@
 
         <h2 class="page-title">Khu Trưng Bày Huyền Thoại</h2>
 
-        <div class="card-grid-3" id="legendGallery">
+        <div class="card-grid-3" id="legendGallery" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
             <div class="ds-card gallery-card" data-idx="0" style="cursor:pointer;">
                 <div class="ds-card-img-wrap"><img src="Assets/images/about-kingdom-two-crowns.png" alt="Kingdom Two Crowns" /></div>
                 <div class="ds-card-body"><h3 style="color:#c5a059; text-align:center; font-size:18px;">Kingdom Two Crowns</h3></div>

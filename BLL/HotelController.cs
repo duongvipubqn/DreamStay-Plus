@@ -231,6 +231,30 @@ namespace DreamStay.BLL
                 throw new Exception("Khoảng thời gian này đã có người đặt!");
             }
 
+            object unitPriceObj = DatabaseHelper.ExecuteScalar(
+                "SELECT price FROM rooms WHERE room_id = @rid",
+                new[] { new SqlParameter("@rid", roomId) }
+            );
+            if (unitPriceObj == null || unitPriceObj == DBNull.Value)
+            {
+                throw new Exception("Không tìm thấy thông tin phòng!");
+            }
+
+            decimal serverTotal = Convert.ToDecimal(unitPriceObj) * stayDays;
+            if (!string.IsNullOrEmpty(couponCode))
+            {
+                object discountObj = DatabaseHelper.ExecuteScalar(
+                    "SELECT discount_percent FROM user_coupons WHERE username = @u AND code = @c",
+                    new[] { new SqlParameter("@u", username), new SqlParameter("@c", couponCode) }
+                );
+                if (discountObj == null || discountObj == DBNull.Value)
+                {
+                    throw new Exception("Mã giảm giá không hợp lệ hoặc đã được sử dụng!");
+                }
+                int discountPct = Convert.ToInt32(discountObj);
+                serverTotal = serverTotal - (serverTotal * (discountPct / 100m));
+            }
+
             DatabaseHelper.ExecuteNonQuery(
                 @"INSERT INTO bookings (customer_id, room_id, checkin_date, checkout_date, total_price, status)
                   VALUES (@cid, @rid, @din, @dout, @total, 'Pending')",
@@ -239,7 +263,7 @@ namespace DreamStay.BLL
                     new SqlParameter("@rid", roomId),
                     new SqlParameter("@din", dIn.Date),
                     new SqlParameter("@dout", dOut.Date),
-                    new SqlParameter("@total", total)
+                    new SqlParameter("@total", serverTotal)
                 }
             );
 
